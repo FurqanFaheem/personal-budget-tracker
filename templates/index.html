@@ -1,11 +1,47 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Personal Budget Tracker</title>
+    <title>Furqan's Personal Budget Tracker</title>
     <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-    <h1>Welcome to Furqan's Budget Tracker</h1>
-    <p>This will be your dashboard to track expenses and income.</p>
+    <h1>Furqan's Personal Budget Tracker</h1>
+
+    <form method="POST">
+        <label>Type:</label>
+        <select name="type" required>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select><br>
+
+        <label>Amount:</label>
+        <input type="number" name="amount" step="0.01" required><br>
+
+        <label>Description:</label>
+        <input type="text" name="description"><br>
+
+        <label>Date:</label>
+        <input type="date" name="date" required><br>
+
+        <button type="submit">Add Entry</button>
+    </form>
+
+    <h2>Transaction History</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Description</th>
+        </tr>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t[4] }}</td>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>{{ t[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
 </body>
 </html>
