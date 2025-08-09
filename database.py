@@ -30,3 +30,11 @@ def get_all_transactions():
     rows = c.fetchall()
     conn.close()
     return rows
+
+
+def delete_transaction(txn_id: int) -> None:
+    conn = sqlite3.connect('db.sqlite3')
+    c = conn.cursor()
+    c.execute('DELETE FROM transactions WHERE id = ?', (txn_id,))
+    conn.commit()
+    conn.close()

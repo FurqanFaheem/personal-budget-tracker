@@ -33,6 +33,7 @@
             <th>Type</th>
             <th>Amount</th>
             <th>Description</th>
+            <th>Actions</th>
         </tr>
         {% for t in transactions %}
         <tr>
@@ -40,6 +41,12 @@
             <td>{{ t[1] }}</td>
             <td>{{ t[2] }}</td>
             <td>{{ t[3] }}</td>
+            <td>
+                <form method="post" action="{{ url_for('delete', txn_id=t[0]) }}"
+                      onsubmit="return confirm('Delete this entry?');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>
